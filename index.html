@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day Bear 🐻💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:linear-gradient(135deg,#ff9ecf,#ffd6ec);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    overflow:hidden;
+}
+
+.card{
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(20px);
+    padding:40px 25px;
+    border-radius:25px;
+    width:90%;
+    max-width:400px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+h1{font-size:28px;color:#ff2e75;}
+h2{font-size:20px;}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    margin:10px;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+#yesBtn{
+    background:#ff2e75;
+    color:white;
+}
+
+#noBtn{
+    background:#888;
+    color:white;
+}
+
+#beg{
+    display:none;
+    margin-top:15px;
+    animation:fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<div class="card">
+<h1>Happy Valentine's Day Bear 🐻💖</h1>
+<h2>Will you be my Valentine?</h2>
+
+<button id="yesBtn" onclick="nextPage()">YES 💖</button>
+<button id="noBtn" onclick="noClick()">NO 💔</button>
+
+<div id="beg">
+<img src="https://media.giphy.com/media/VbnUQpnihPSIgIXuZv/giphy.gif" width="150">
+<p style="color:#ff2e75;">Please click yes 🥺</p>
+</div>
+</div>
+
+<script>
+function noClick(){
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const beg = document.getElementById("beg");
+
+    // Fade out NO button smoothly
+    noBtn.style.opacity = "0";
+    noBtn.style.pointerEvents = "none";
+
+    setTimeout(() => {
+        noBtn.style.display = "none";
+    }, 300);
+
+    // Make YES button bigger
+    yesBtn.style.transform = "scale(1.4)";
+
+    // Show begging GIF
+    beg.style.display = "block";
+}
+
+function nextPage(){
+    window.location.href="yes.html";
+}
+</script>
+
+</body>
+</html>
